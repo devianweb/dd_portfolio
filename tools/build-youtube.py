@@ -1,8 +1,9 @@
-"""Render the Duskwood Design YouTube banner and profile picture.
+"""Render the Duskwood Design YouTube banner, profile picture and video watermark.
 
 Run from the repo root:  python tools/build-youtube.py
-Writes exports/youtube/duskwood-banner.png (2560x1440) and
-exports/youtube/duskwood-profile.png (800x800). Needs Chrome installed
+Writes to exports/youtube/: duskwood-banner.png (2560x1440),
+duskwood-profile.png (800x800), and transparent 150x150 watermarks
+duskwood-watermark.png (teal) and duskwood-watermark-white.png. Needs Chrome installed
 and an internet connection (for the Cinzel and Roboto Mono fonts).
 """
 import pathlib
@@ -19,15 +20,21 @@ OUT = ROOT / "exports" / "youtube"
 SRC = OUT / "src"
 SRC.mkdir(parents=True, exist_ok=True)
 
+def gen_mark(name, min_twig, ring):
+    path = SRC / f"{name}.svg"
+    subprocess.run(
+        [sys.executable, "-I", str(ROOT / "tools" / "duskwood-oak.py"), "7", "6", str(path),
+         "moon", str(min_twig), str(ring)],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    return re.search(r"<svg[^>]*>(.*)</svg>", path.read_text(), re.S).group(1)
+
+
 # the full-detail mark, with a slightly heavier moon ring for these sizes
-mark_path = SRC / "mark.svg"
-subprocess.run(
-    [sys.executable, "-I", str(ROOT / "tools" / "duskwood-oak.py"), "7", "6", str(mark_path), "moon", "0", "4"],
-    check=True,
-    stdout=subprocess.DEVNULL,
-)
-mark = mark_path.read_text()
-mark_inner = re.search(r"<svg[^>]*>(.*)</svg>", mark, re.S).group(1)
+mark_inner = gen_mark("mark", 0, 4)
+# the watermark shows at ~60px over video: prune twigs, heavy ring
+small_inner = gen_mark("mark-small", 1.8, 7)
 tree_bg = (ROOT / "src" / "assets" / "tree.svg").as_uri()
 
 FONTS = (
@@ -47,11 +54,11 @@ def stars(w, h, n, seed):
     return f'<svg class="stars" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{"".join(dots)}</svg>'
 
 
-def mark_svg(height):
+def mark_svg(height, inner=None, color="#64ffda"):
     # crop the viewBox to the moon and tree (x 30..170, y 14..176)
     return (
-        f'<svg viewBox="30 14 140 162" height="{height}" style="color:#64ffda;display:block">'
-        f"{mark_inner}</svg>"
+        f'<svg viewBox="30 14 140 162" height="{height}" style="color:{color};display:block">'
+        f"{inner or mark_inner}</svg>"
     )
 
 
@@ -100,6 +107,17 @@ body {{ width: 800px; height: 800px; }}
 </body></html>"""
 
 
+def watermark(color):
+    # YouTube branding watermark: 150x150, transparent, sits over the video's
+    # bottom-right corner; the dark halo keeps it readable on bright footage
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* {{ margin: 0; }}
+html, body {{ background: transparent; width: 150px; height: 150px; overflow: hidden; }}
+body {{ display: flex; align-items: center; justify-content: center; }}
+svg {{ filter: drop-shadow(0 0 2px rgba(2,12,27,0.9)) drop-shadow(0 0 5px rgba(2,12,27,0.6)); }}
+</style></head><body>{mark_svg(140, small_inner, color)}</body></html>"""
+
+
 def render(html, name, w, h):
     page = SRC / f"{name}.html"
     page.write_text(html, encoding="utf-8")
@@ -108,6 +126,7 @@ def render(html, name, w, h):
         [
             str(CHROME), "--headless=new", "--disable-gpu", "--hide-scrollbars",
             "--force-device-scale-factor=1", f"--window-size={w},{h}",
+            "--default-background-color=00000000",
             "--virtual-time-budget=8000", f"--screenshot={out}", page.as_uri(),
         ],
         check=True,
@@ -119,3 +138,5 @@ def render(html, name, w, h):
 
 render(banner, "duskwood-banner", 2560, 1440)
 render(profile, "duskwood-profile", 800, 800)
+render(watermark("#64ffda"), "duskwood-watermark", 150, 150)
+render(watermark("#ffffff"), "duskwood-watermark-white", 150, 150)
