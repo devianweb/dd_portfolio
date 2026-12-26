@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Low-Poly Art Pipeline icon: a flat-shaded faceted crystal/gem on dark slate. -->
+  <rect width="64" height="64" rx="12" fill="#1c2733"/>
+  <polygon points="32,8 52,26 32,32" fill="#64ffda"/>
+  <polygon points="32,8 32,32 12,26" fill="#2ec4b6"/>
+  <polygon points="12,26 32,32 22,52" fill="#1f8a8c"/>
+  <polygon points="52,26 42,52 32,32" fill="#38d9a9"/>
+  <polygon points="32,32 42,52 32,56 22,52" fill="#15616d"/>
+  <g fill="none" stroke="#1c2733" stroke-width="1.5" stroke-linejoin="round">
+    <polygon points="32,8 52,26 42,52 32,56 22,52 12,26"/>
+    <line x1="32" y1="8" x2="32" y2="32"/>
+    <line x1="12" y1="26" x2="32" y2="32"/>
+    <line x1="52" y1="26" x2="32" y2="32"/>
+    <line x1="22" y1="52" x2="32" y2="32"/>
+    <line x1="42" y1="52" x2="32" y2="32"/>
+  </g>
+</svg>

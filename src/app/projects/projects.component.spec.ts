@@ -24,4 +24,19 @@ describe('ProjectsComponent', () => {
     expect(card.rel).toContain('noopener');
     expect(card.textContent).toContain('unofficial fan project');
   });
+
+  it('includes Low-Poly Art Pipeline linking to its GitHub repository', () => {
+    const cards = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.card')
+    ) as HTMLAnchorElement[];
+    const pipelineCard = cards.find((c) =>
+      c.querySelector('.card-title')?.textContent?.includes('Low-Poly Art Pipeline')
+    );
+    expect(pipelineCard).toBeTruthy();
+    expect(pipelineCard?.href).toBe(
+      'https://github.com/devianweb/lowpoly-art-pipeline'
+    );
+    expect(pipelineCard?.target).toBe('_blank');
+    expect(pipelineCard?.rel).toContain('noopener');
+  });
 });
