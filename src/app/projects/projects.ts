@@ -33,4 +33,24 @@ export const PROJECTS: Project[] = [
       'Azure',
     ],
   },
+  {
+    name: 'Low-Poly Art Pipeline',
+    url: 'https://github.com/devianweb/lowpoly-art-pipeline',
+    description:
+      'An agent-driven Blender pipeline for building procedural low-poly, vertex-coloured 3D props and video-referenced character animations in Python, with automated render sheets, silhouette checks, and glTF export.',
+    note: 'Open source (MIT) — works with Claude Code, Antigravity, Cursor, and other coding agents.',
+    image: 'assets/projects/lowpoly-art-pipeline-hero.jpg',
+    imageAlt:
+      'Flat-shaded low-poly vertex-coloured 3D game props arranged on a dark studio grid',
+    logo: 'assets/projects/lowpoly-art-pipeline-logo.svg',
+    tags: [
+      'Python',
+      'Blender',
+      'bmesh',
+      'glTF',
+      'AI Agents',
+      'Godot',
+      'FFmpeg',
+    ],
+  },
 ];
