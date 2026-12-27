@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ashenfall icon: a low-poly falling ember star over dark ash slate. -->
+  <rect width="64" height="64" rx="12" fill="#1c2733"/>
+  <!-- Ash/ember comet tail facets -->
+  <polygon points="48,10 38,28 28,22" fill="#7a2e1d"/>
+  <polygon points="54,16 42,34 38,28" fill="#a83c1f"/>
+  <polygon points="48,10 54,16 38,28" fill="#d95326"/>
+  <!-- Glowing low-poly fallen star core -->
+  <polygon points="28,22 38,28 30,36 20,30" fill="#ff9f1c"/>
+  <polygon points="38,28 42,34 32,48 30,36" fill="#ff5722"/>
+  <polygon points="20,30 30,36 32,48 16,44" fill="#e64a19"/>
+  <polygon points="30,36 32,48 22,52 16,44" fill="#b71c1c"/>
+  <polygon points="28,26 34,30 29,35 23,31" fill="#ffe082"/>
+  <!-- Subtle dark faceted ruins silhouette at base -->
+  <polygon points="10,54 18,46 26,54" fill="#2d3846"/>
+  <polygon points="36,54 46,44 54,54" fill="#25303d"/>
+</svg>

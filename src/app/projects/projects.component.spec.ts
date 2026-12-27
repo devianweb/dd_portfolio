@@ -39,4 +39,17 @@ describe('ProjectsComponent', () => {
     expect(pipelineCard?.target).toBe('_blank');
     expect(pipelineCard?.rel).toContain('noopener');
   });
+
+  it('includes Ashenfall as a non-linked in-development card', () => {
+    const cards = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.card')
+    );
+    const ashenfallCard = cards.find((c) =>
+      c.querySelector('.card-title')?.textContent?.includes('Ashenfall')
+    );
+    expect(ashenfallCard).toBeTruthy();
+    expect(ashenfallCard?.tagName.toLowerCase()).toBe('article');
+    expect(ashenfallCard?.querySelector('.external')).toBeNull();
+    expect(ashenfallCard?.textContent).toContain('In development');
+  });
 });

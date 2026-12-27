@@ -1,6 +1,7 @@
 export interface Project {
   name: string;
-  url: string;
+  /** External link for the project; omit for projects without a public link yet. */
+  url?: string;
   description: string;
   /** Extra small-print shown under the description, e.g. a fan-project disclaimer. */
   note?: string;
@@ -52,5 +53,16 @@ export const PROJECTS: Project[] = [
       'Godot',
       'FFmpeg',
     ],
+  },
+  {
+    name: 'Ashenfall',
+    description:
+      'Your colony will fall. The next one is built on its bones. A single-player isometric low-poly 3D survival colony builder with roguelite expeditions, set in a dark fantasy world blighted by four fallen stars.',
+    note: 'In development',
+    image: 'assets/projects/ashenfall-hero.jpg',
+    imageAlt:
+      'Isometric low-poly dark fantasy fort and stone ruins lit by a campfire in an ashen landscape',
+    logo: 'assets/projects/ashenfall-logo.svg',
+    tags: ['Godot 4', 'C#', '.NET', 'Blender', 'Shaders', 'Python'],
   },
 ];
