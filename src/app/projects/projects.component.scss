@@ -28,15 +28,20 @@
 
   &:hover,
   &:focus-visible {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7);
-
-    .card-title {
-      color: var(--highlight);
-    }
-
     .card-image {
       filter: none;
+    }
+  }
+
+  &:not(.card--static) {
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7);
+
+      .card-title {
+        color: var(--highlight);
+      }
     }
   }
 }

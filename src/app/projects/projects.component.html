@@ -3,12 +3,7 @@
   <h2 id="projects-heading" class="section-heading">Projects</h2>
   <ul class="card-grid">
     <li *ngFor="let project of projects">
-      <a
-        class="card"
-        [href]="project.url"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <ng-template #cardContent>
         <img
           class="card-image"
           [src]="project.image"
@@ -21,8 +16,10 @@
           <h3 class="card-title">
             <img *ngIf="project.logo" class="card-logo" [src]="project.logo" alt="" />
             {{ project.name }}
-            <span class="external" aria-hidden="true">↗</span>
-            <span class="visually-hidden">(opens in a new tab)</span>
+            <ng-container *ngIf="project.url">
+              <span class="external" aria-hidden="true">↗</span>
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </ng-container>
           </h3>
           <p class="card-description">{{ project.description }}</p>
           <p *ngIf="project.note" class="card-note">{{ project.note }}</p>
@@ -30,7 +27,21 @@
             <li *ngFor="let tag of project.tags">{{ tag }}</li>
           </ul>
         </div>
+      </ng-template>
+      <a
+        *ngIf="project.url; else staticCard"
+        class="card"
+        [href]="project.url"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <ng-container *ngTemplateOutlet="cardContent"></ng-container>
       </a>
+      <ng-template #staticCard>
+        <article class="card card--static">
+          <ng-container *ngTemplateOutlet="cardContent"></ng-container>
+        </article>
+      </ng-template>
     </li>
   </ul>
 </section>
